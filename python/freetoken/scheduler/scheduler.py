@@ -179,6 +179,29 @@ class Scheduler(SchedulerIOMixin):
         """Called when the scheduler is idle to perform background tasks."""
         logger.info_rank0("Scheduler is idle, waiting for new reqs...")
         self.cache_manager.check_integrity()
+        self._dump_expert_freq()
+
+    def _dump_expert_freq(self) -> None:
+        """expert-trace: when FT_MOE_FREQ=1, write the decode routing histogram gathered since the last idle
+        (one request with --max-running-requests 1) to $FT_MOE_FREQ_DIR as JSON, then zero it."""
+        cache = getattr(self.engine, "moe_offload_cache", None)
+        out_dir = os.environ.get("FT_MOE_FREQ_DIR")
+        if cache is None or not cache.collect_decode_freq or not out_dir:
+            return
+        import json, time
+        with torch.cuda.stream(self.engine.stream):
+            freq = cache.decode_freq.cpu()
+            cache.decode_freq.zero_()
+        torch.cuda.synchronize()
+        if int(freq.sum()) == 0:
+            return
+        self._freq_seq = getattr(self, "_freq_seq", 0) + 1
+        name = f"freq_{int(time.time() * 1000)}_{self._freq_seq:05d}.json"
+        tmp = os.path.join(out_dir, "." + name)
+        with open(tmp, "w") as f:
+            json.dump({"ts": time.time(), "seq": self._freq_seq, "shape": list(freq.shape), "freq": freq.tolist()}, f)
+        os.replace(tmp, os.path.join(out_dir, name))
+        logger.info_rank0(f"expert-trace: wrote {name} ({int(freq.sum())} routes)")
 
     @torch.inference_mode()
     def rebuild_cache(
