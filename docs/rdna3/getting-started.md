@@ -100,7 +100,9 @@ rdna3/download.sh nvfp4          # or exl3-3.05; prints the directory it fills (
 
 The directories: `~/models/Qwen3.8-Flash-Next-NVFP4`, `~/models/Qwen3.8-Flash-Next-exl3-3.05bpw`. It runs the image's own Hugging Face CLI (nothing to install on the host; the files belong to your user), checks the
 disk space first, and skips the files already complete when run again after an interruption. A second argument picks
-another directory; `HF_TOKEN`, when set, is passed on. With `hf` installed on the host, the same thing by hand:
+another directory; `HF_TOKEN`, when set, is passed on. Another checkpoint: its Hugging Face repository in place of the
+name, `OWNER/NAME`, `OWNER/NAME@REVISION` or its `https://huggingface.co/...` link, into `~/models/NAME` (the disk check
+takes its size from the Hub). With `hf` installed on the host, the same thing by hand:
 `hf download RadixArk/Qwen3.8-Flash-Next-NVFP4 --local-dir ~/models/Qwen3.8-Flash-Next-NVFP4`, or
 `turboderp/Qwen3.8-Flash-Next-exl3` with `--revision 3.05bpw_h5_ng5`.
 

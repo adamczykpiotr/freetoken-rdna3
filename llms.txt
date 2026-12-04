@@ -61,7 +61,7 @@ build).
 ## Code map
 
 - [rdna3/serve.sh](rdna3/serve.sh): launcher (profile -> docker run + ft serve; GPU choice from the KFD topology; `--check` inspects the machine and suggests a profile)
-- [rdna3/download.sh](rdna3/download.sh): checkpoint download with the image's Hugging Face CLI
+- [rdna3/download.sh](rdna3/download.sh): checkpoint download with the image's Hugging Face CLI, by name or Hugging Face repository
 - [rdna3/tools/ram-locked.sh](rdna3/tools/ram-locked.sh): the RAM a running server locks, counted on its container alone (how the docs' RAM figures are taken)
 - [rdna3/profiles/](rdna3/profiles/): one env file per hardware setup (`TESTED=0` marks derived, unmeasured ones)
 - [Dockerfile.rdna3](Dockerfile.rdna3): the ROCm image (base pinned by digest, records its commit)

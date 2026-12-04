@@ -12,6 +12,8 @@ What each change measured, and how it was found: [docs/rdna3/journey.md](docs/rd
   are taken with it, one way ([limits.md](docs/rdna3/limits.md#how-the-ram-figures-are-taken)).
 - `rdna3/serve.sh --check` names the ERNIE 5.5 Flash Preview profiles the machine's cards can run; `--list` shows them
   as measured.
+- `rdna3/download.sh` takes a Hugging Face repository as well as a checkpoint name: `OWNER/NAME`,
+  `OWNER/NAME@REVISION` or its `https://huggingface.co/...` link, into `~/models/NAME`, the disk check sized from the Hub.
 
 - An EXL3 checkpoint of Qwen3.8-Flash-Next (`turboderp/Qwen3.8-Flash-Next-exl3`, 3.05 bpw), nothing to switch
   on: the routed experts stay in EXL3 behind Triton kernels for gfx1100, the other linears are decoded to bf16 at load.
